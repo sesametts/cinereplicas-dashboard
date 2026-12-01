@@ -1,0 +1,502 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>CINEREPLICAS TTS Dashboard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#241a12; --ink-2:#73604f; --line:#ece0d4; --surface:#ffffff; --page:#faf6f1;
+  --accent:#c2561a; --accent-soft:#f8e7d8; --good:#2f6f4f; --good-bg:#e4f0e8; --bad:#a83f2e; --bad-bg:#f8e6e1;
+  --warn-bg:#fdf3dc; --warn:#8a5a00; --bar:#e0cdbb;
+  --title:"Outfit","Segoe UI",system-ui,sans-serif;
+  --body:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#f3e9e0; --ink-2:#b09783; --line:#3a2d23; --surface:#201811; --page:#16100b;
+    --accent:#ef8c4c; --accent-soft:#3a2616; --good:#79c79b; --good-bg:#1d3328; --bad:#f09484; --bad-bg:#3d221c;
+    --warn-bg:#3a2e14; --warn:#f0c46c; --bar:#4a3a2c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#f3e9e0; --ink-2:#b09783; --line:#3a2d23; --surface:#201811; --page:#16100b;
+  --accent:#ef8c4c; --accent-soft:#3a2616; --good:#79c79b; --good-bg:#1d3328; --bad:#f09484; --bad-bg:#3d221c;
+  --warn-bg:#3a2e14; --warn:#f0c46c; --bar:#4a3a2c; color-scheme: dark;
+}
+:root{ box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); }
+html{ scroll-padding-top:env(safe-area-inset-top,0px); }
+*,*::before,*::after{ box-sizing:inherit; }
+body{ margin:0; background:var(--page); color:var(--ink); font-family:var(--body); font-size:15px; line-height:1.5; font-variant-numeric:tabular-nums; }
+.wrap{ max-width:1080px; margin:0 auto; padding-block:24px 64px; padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); }
+a{ color:var(--accent); }
+a:focus-visible, button:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+h1,h2,h3,.brand,.big{ font-family:var(--title); }
+
+.internal{ background:var(--warn-bg); color:var(--warn); border-radius:10px; padding:12px 16px; font-size:13.5px; margin-bottom:28px; }
+.internal ul{ margin:6px 0 0; padding-left:18px; }
+
+header.top{ display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; margin-bottom:28px; }
+.brand{ font-weight:800; font-size:22px; letter-spacing:-.01em; }
+.brand span{ color:var(--accent); }
+.meta{ color:var(--ink-2); font-size:13.5px; text-align:right; }
+
+.hero{ background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:28px 28px 24px; margin-bottom:20px; }
+.hero h1{ margin:0 0 4px; font-size:15px; font-weight:600; color:var(--ink-2); font-family:var(--body); }
+.hero .big{ font-size:clamp(38px,7vw,62px); font-weight:800; letter-spacing:-.03em; line-height:1.05; }
+.hero .big small{ font-size:.36em; font-weight:600; color:var(--ink-2); letter-spacing:0; font-family:var(--body); }
+.track{ position:relative; height:14px; background:var(--accent-soft); border-radius:7px; margin:22px 0 8px; }
+.track .fill{ position:absolute; inset:0 auto 0 0; background:var(--accent); border-radius:7px; }
+.track .pace{ position:absolute; top:-6px; bottom:-6px; width:2px; background:var(--ink); }
+.track-legend{ display:flex; justify-content:space-between; font-size:13px; color:var(--ink-2); gap:12px; flex-wrap:wrap; }
+.track-ticks{ position:relative; height:18px; font-size:12px; color:var(--ink-2); margin-top:2px; }
+.track-ticks span{ position:absolute; transform:translateX(-50%); }
+
+.chips{ display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; }
+.season{ margin:6px 0 0; color:var(--ink-2); font-size:14px; }
+.chips-title{ margin:20px 0 0; font-family:var(--body); font-size:13px; font-weight:700; color:var(--ink-2); }
+.note ul{ margin:4px 0 0; padding-left:17px; }
+.note li{ margin:3px 0; }
+.read ul{ margin:0; padding-left:17px; }
+.read li{ margin:4px 0; }
+
+.chip{ border-radius:999px; padding:5px 12px; font-size:13.5px; font-weight:600; background:var(--accent-soft); }
+.chip.bad{ background:var(--bad-bg); color:var(--bad); }
+.chip.good{ background:var(--good-bg); color:var(--good); }
+
+.read{ display:grid; grid-template-columns:repeat(3,1fr); gap:0; background:var(--surface); border:1px solid var(--line); border-radius:16px; margin-bottom:40px; }
+.read > div{ padding:20px 22px; min-width:0; }
+.read > div + div{ border-left:1px solid var(--line); }
+.read h3{ margin:0 0 6px; font-size:14px; color:var(--accent); font-weight:700; }
+.read p{ margin:0; font-size:14.5px; }
+@media (max-width:760px){ .read{ grid-template-columns:1fr; } .read > div + div{ border-left:0; border-top:1px solid var(--line); } }
+
+h2{ font-size:20px; font-weight:800; letter-spacing:-.01em; margin:44px 0 6px; }
+.sub{ color:var(--ink-2); font-size:13.5px; margin:0 0 14px; }
+
+.tbl{ overflow-x:auto; background:var(--surface); border:1px solid var(--line); border-radius:12px; }
+table{ border-collapse:collapse; width:100%; min-width:560px; }
+th, td{ padding:10px 14px; text-align:right; border-bottom:1px solid var(--line); white-space:nowrap; }
+th:first-child, td:first-child{ text-align:left; white-space:normal; }
+thead th{ font-size:12.5px; font-weight:700; color:var(--ink-2); background:var(--page); }
+tbody tr:last-child td{ border-bottom:0; }
+td.v{ font-weight:700; }
+.up{ color:var(--good); } .down{ color:var(--bad); } .flat{ color:var(--ink-2); }
+td.cellbad{ background:var(--bad-bg); } td.cellgood{ background:var(--good-bg); }
+.note{ font-size:12.5px; color:var(--ink-2); margin:8px 2px 0; }
+
+.two{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.two > *{ min-width:0; }
+@media (max-width:860px){ .two{ grid-template-columns:1fr; } }
+
+.funnel{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:18px 20px; }
+.fstep{ display:grid; grid-template-columns:150px 1fr 70px; align-items:center; gap:12px; margin:8px 0; font-size:14px; }
+.fbar{ height:22px; background:var(--accent); border-radius:4px; }
+.fstep .n{ text-align:right; font-weight:700; }
+
+.months{ display:flex; gap:6px; flex-wrap:wrap; margin:-8px 0 24px; position:sticky; top:env(safe-area-inset-top,0px); background:var(--page); padding:8px 0; z-index:5; }
+.months button{ font:inherit; font-size:13.5px; font-weight:600; border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px; padding:6px 14px; cursor:pointer; }
+.months button.on{ background:var(--accent); border-color:var(--accent); color:#fff; }
+footer{ margin-top:48px; color:var(--ink-2); font-size:12.5px; }
+body::before{ content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); background:var(--page); z-index:10; }
+</style>
+<div class="wrap">
+
+
+  <header class="top">
+    <div class="brand">Cinereplicas <span>&times;</span> TikTok Shop France</div>
+    <div class="meta">November 2026, closed month &mdash; 1 &rarr; 30 November<br>Compared with the same window in October (1 &rarr; 30)</div>
+  </header>
+
+  <nav class="months" aria-label="Choose a month">
+    <button data-m="cumul">Since September</button><button data-m="septembre">September</button><button data-m="octobre">October</button><button data-m="novembre" class="on">November</button>
+  </nav>
+
+  <div id="m-detail">
+  <section class="hero" aria-labelledby="h-hero">
+    <h1 id="h-hero">November GMV</h1>
+    <div class="big">48&#8239;306 &euro;</div>
+    <p class="season">Season 1 October &rarr; 6 January: <strong>94&#8239;213 &euro;</strong> of the 120&#8239;000 &euro; target, 36 days left</p>
+    <div class="track" role="img" aria-label="94 213 euros of the 120 000 euro season target">
+      <div class="fill" style="width:78.5%"></div>
+      <div class="pace" style="left:25%"></div>
+      <div class="pace" style="left:50%"></div>
+      <div class="pace" style="left:75%"></div>
+    </div>
+    <div class="track-ticks"><span style="left:25%">25 %</span><span style="left:50%">50 %</span><span style="left:75%">75 %</span></div>
+    <div class="track-legend"><span>0 &euro;</span><span>120&#8239;000 &euro;</span></div>
+    <h3 class="chips-title">Key insights compared with same M-1 window</h3>
+    <div class="chips">
+      <span class="chip good">GMV &#9650; 11 %</span>
+      <span class="chip good">Orders 1&#8239;113 &middot; &#9650; 10 %</span>
+      <span class="chip good">Average basket 43,40 &euro; &middot; &#9650; 1 %</span>
+      <span class="chip good">Advertising ROI 12,28 &middot; &#9650; 101 %</span>
+    </div>
+  </section>
+
+  <section class="read" aria-label="Reading of the month">
+    <div>
+      <h3>Where we stand</h3>
+      <ul>
+        <li>November GMV <strong>48&#8239;306 &euro;</strong>, up 11 %, on 44 % fewer impressions.</li>
+        <li><strong>Advertising ROI 12,28 against 6,12</strong>, with 3&#8239;090 &euro; spent against 4&#8239;568 &euro;.</li>
+        <li>Season at <strong>94&#8239;213 &euro; of the 120&#8239;000 &euro;</strong>, 36 days left before 6 January.</li>
+        <li>1&#8239;113 orders against 1&#8239;016, at a basket holding at 43,40 &euro;.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What is working</h3>
+      <ul>
+        <li><strong>The shop converts 2,5 times better</strong>: 0,61 % against 0,25 %.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Next steps</h3>
+      <ul>
+        <li><strong>Look together at the extra discounts we can run in December</strong> to keep selling through the stock.</li>
+      </ul>
+    </div>
+  </section>
+
+  <h2>Shop Performance</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Indicator</th><th>1&rarr;30 Nov.</th><th>1&rarr;30 Oct.</th><th>&Delta;</th></tr></thead>
+    <tbody>
+      <tr><td>GMV</td><td class="v cellgood">48 306,19 &euro;</td><td>43 685,45 &euro;</td><td class="up">&#9650; 11 %</td></tr>
+      <tr><td>Share of GMV &mdash; affiliates</td><td class="v">90,0 %</td><td>95,3 %</td><td class="flat">&#9660; 5,3 pts</td></tr>
+      <tr><td>Share of GMV &mdash; product page</td><td class="v">9,8 %</td><td>4,4 %</td><td class="flat">&#9650; 5,4 pts</td></tr>
+      <tr><td>Share of GMV &mdash; brand video</td><td class="v">0,2 %</td><td>0,3 %</td><td class="flat">&#9660; 0,1 pt</td></tr>
+      <tr><td>Product impressions</td><td class="v">11 168 577</td><td>19 997 069</td><td class="down">&#9660; 44 %</td></tr>
+      <tr><td>Product clicks</td><td class="v">193 754</td><td>418 626</td><td class="down">&#9660; 54 %</td></tr>
+      <tr><td>Click-through rate</td><td class="v">1,73 %</td><td>2,09 %</td><td class="down">&#9660; 0,4 pt</td></tr>
+      <tr><td>Orders</td><td class="v cellgood">1 113</td><td>1 016</td><td class="up">&#9650; 10 %</td></tr>
+      <tr><td>SKU orders</td><td class="v">1 175</td><td>1 034</td><td class="up">&#9650; 14 %</td></tr>
+      <tr><td>Conversion rate</td><td class="v cellgood">0,61 %</td><td>0,25 %</td><td class="up">&#9650; 0,4 pt</td></tr>
+      <tr><td>Average basket</td><td class="v">43,40 &euro;</td><td>43,00 &euro;</td><td class="up">&#9650; 1 %</td></tr>
+      <tr><td>Items per order</td><td class="v">1,11</td><td>1,08</td><td class="up">&#9650; 3 %</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><ul>
+    <li><strong>Impressions are down 44 % and clicks 54 %, while orders rise 10 % and GMV 11 %.</strong></li>
+    <li>The shop converts its traffic 2,5 times better than a month ago: 0,61 % against 0,25 %, the best click-to-order rate recorded on this shop since it reopened.</li>
+    <li>October was the launch peak, when the calendars were pushed to an audience that was not yet buying.</li>
+    <li>What is left is a smaller, warmer audience.</li>
+  </ul></div>
+
+  <h2>Advertising &amp; Campaigns</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Indicator</th><th>1&rarr;30 Nov.</th><th>1&rarr;30 Oct.</th><th>&Delta;</th></tr></thead>
+    <tbody>
+      <tr><td>Spend</td><td class="v">3 090,17 &euro;</td><td>4 568,19 &euro;</td><td class="flat">&#9660; 32 %</td></tr>
+      <tr><td>Share of GMV reinvested</td><td class="v">6,4 %</td><td>10,5 %</td><td class="up">&#9660; 4,1 pts</td></tr>
+      <tr><td>ROAS</td><td class="v cellgood">12,28</td><td>6,12</td><td class="up">&#9650; 101 %</td></tr>
+      <tr><td>Orders from ads</td><td class="v">819</td><td>583</td><td class="up">&#9650; 40 %</td></tr>
+      <tr><td>Cost per order</td><td class="v cellgood">3,77 &euro;</td><td>7,84 &euro;</td><td class="up">&#9660; 52 %</td></tr>
+      <tr><td>Gross ad revenue</td><td class="v">37 934,81 &euro;</td><td>27 967,55 &euro;</td><td class="up">&#9650; 36 %</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl" style="margin-top:16px"><table>
+    <thead><tr><th>Campaign</th><th>Spend Nov.</th><th>Orders</th><th>ROAS Nov.</th><th>ROAS Oct.</th></tr></thead>
+    <tbody>
+      <tr><td>KPop Demon Hunters</td><td>1&#8239;142,31 &euro;</td><td>280</td><td class="v cellgood">10,37</td><td>7,26</td></tr>
+      <tr><td>KPop Demon Hunters Scene</td><td>955,51 &euro;</td><td>166</td><td class="v cellgood">8,78</td><td>5,76</td></tr>
+      <tr><td>One Piece Chopper</td><td>380,59 &euro;</td><td>122</td><td class="v cellgood">16,23</td><td>6,77</td></tr>
+      <tr><td>France Jersey</td><td>304,06 &euro;</td><td>131</td><td class="v cellgood">22,24</td><td>8,22</td></tr>
+      <tr><td>Brawl Stars Mega Box</td><td>167,19 &euro;</td><td>79</td><td class="v cellgood">21,92</td><td>6,37</td></tr>
+      <tr><td>Harry Potter Hogwarts</td><td>140,52 &euro;</td><td>41</td><td class="v cellgood">7,83</td><td>2,24</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><ul>
+    <li><strong>The two campaigns that pay best are still among those that spend least</strong>: the France Jersey returns 22,24 on 304 &euro;, Brawl Stars 21,92 on 167 &euro;.</li>
+    <li>The two KPop campaigns absorb 68 % of the budget for 10,37 and 8,78.</li>
+    <li><strong>Every campaign improves on October</strong>, and the shop spends 32 % less for 36 % more gross revenue.</li>
+    <li>Raising a budget does not keep its ROI &mdash; the October figures on the same campaigns show it &mdash; so any increase is tested on one campaign at a time.</li>
+    <li>Two campaigns were created automatically by TikTok for Black Friday; one spent 141 &euro; over the month.</li>
+  </ul></div>
+
+  <h2>Affiliates Performance</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Indicator</th><th>1&rarr;30 Nov.</th><th>1&rarr;30 Oct.</th><th>&Delta;</th></tr></thead>
+    <tbody>
+      <tr><td>Affiliate GMV</td><td class="v">43 467,98 &euro;</td><td>41 628,98 &euro;</td><td class="up">&#9650; 4 %</td></tr>
+      <tr><td>Share of shop GMV</td><td class="v">90,0 %</td><td>95,3 %</td><td class="flat">&#9660; 5,3 pts</td></tr>
+      <tr><td>Videos published</td><td class="v">1 581</td><td>2 179</td><td class="down">&#9660; 27 %</td></tr>
+      <tr><td>Creators who published</td><td class="v">395</td><td>412</td><td class="down">&#9660; 4 %</td></tr>
+      <tr><td>Creators who sold</td><td class="v cellbad">81</td><td>126</td><td class="down">&#9660; 36 %</td></tr>
+      <tr><td>Videos generating a sale</td><td class="v cellbad">9,1 %</td><td>11,6 %</td><td class="down">&#9660; 2,6 pts</td></tr>
+      <tr><td>Samples shipped</td><td class="v">97</td><td>339</td><td class="flat">&#9660; 71 %</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><ul>
+    <li><strong>Affiliate GMV grows 4 % on 27 % fewer videos published.</strong></li>
+    <li>Both windows are measured the same way &mdash; videos published in the window, results over that same window &mdash; so this is not an age effect.</li>
+    <li>The cause is in Content performance below: a November video is seen five times less than an October one.</li>
+    <li>97 samples went out against 339: October seeded the creators who are publishing now.</li>
+  </ul></div>
+
+  <h2>Affiliate recruitment</h2>
+  <div class="two">
+    <div>
+      <p class="sub"><strong>November</strong></p>
+      <div class="funnel">
+        <div class="fstep"><span>Published a video</span><div class="fbar" style="width:95.9%"></div><span class="n">395</span></div>
+        <div class="fstep"><span>Samples shipped</span><div class="fbar" style="width:23.5%"></div><span class="n">97</span></div>
+        <div class="fstep"><span>Generated a sale</span><div class="fbar" style="width:19.7%"></div><span class="n">81</span></div>
+        <p class="note">395 creators publish, 81 sell &mdash; <strong>one in five</strong>.</p>
+      </div>
+    </div>
+    <div>
+      <p class="sub"><strong>October, same window</strong></p>
+      <div class="funnel">
+        <div class="fstep"><span>Published a video</span><div class="fbar" style="width:100%"></div><span class="n">412</span></div>
+        <div class="fstep"><span>Samples shipped</span><div class="fbar" style="width:82.3%"></div><span class="n">339</span></div>
+        <div class="fstep"><span>Generated a sale</span><div class="fbar" style="width:30.6%"></div><span class="n">126</span></div>
+        <p class="note">412 creators published, 126 sold &mdash; one in three.</p>
+      </div>
+    </div>
+  </div>
+  <div class="note"><ul>
+    <li>The middle bar counts <strong>sample units shipped, not creators</strong>.</li>
+    <li><strong>The base holds &mdash; 395 creators against 412 &mdash; while the share of them that sells falls from one in three to one in five.</strong></li>
+    <li>Bars are on the same scale in both blocks.</li>
+  </ul></div>
+
+<h2>Content performance</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Indicator</th><th>Published in the window</th><th>1&rarr;30 Oct.</th><th>All viewed in the window</th><th>1&rarr;30 Oct.</th></tr></thead>
+    <tbody>
+      <tr><td>Videos</td><td class="v">1 581</td><td>2 179</td><td class="v">3 987</td><td>2 489</td></tr>
+      <tr><td>With at least one click</td><td class="v">1 416 &middot; 90 %</td><td>2 064 &middot; 95 %</td><td class="v">2 699 &middot; 68 %</td><td>2 116 &middot; 85 %</td></tr>
+      <tr><td>With at least one sale</td><td class="v">143 &middot; 9,1 %</td><td>253 &middot; 12 %</td><td class="v">363 &middot; 9,1 %</td><td>264 &middot; 11 %</td></tr>
+      <tr><td>Views</td><td class="v cellbad">2 454 394</td><td>17 051 727</td><td class="v">8 929 377</td><td>17 474 617</td></tr>
+      <tr><td>Views per video</td><td class="v cellbad">1 552</td><td>7 825</td><td class="v">2 240</td><td>7 021</td></tr>
+      <tr><td>GMV</td><td class="v">10 637,85 &euro;</td><td>39 380,97 &euro;</td><td class="v">42 850,75 &euro;</td><td>41 071,45 &euro;</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><ul>
+    <li><strong>A November video is seen 1 552 times; an October one was seen 7 825.</strong></li>
+    <li><strong>75 % of November’s video GMV comes from videos published before November</strong> &mdash; 32&#8239;213 &euro; of 42&#8239;851 &euro;.</li>
+    <li>The catalogue is what carries the month, and it is still growing: 3&#8239;987 videos watched over the window against 2&#8239;489 a month earlier.</li>
+  </ul></div>
+
+  <div class="two" style="margin-top:18px">
+    <div>
+      <p class="sub"><strong>Top creators of the window</strong></p>
+      <div class="tbl"><table>
+        <thead><tr><th>Creator</th><th>Videos active</th><th>GMV</th></tr></thead>
+        <tbody><tr><td><a href="https://www.tiktok.com/@ambrinebonsplans" target="_blank" rel="noopener">@ambrinebonsplans</a></td><td>71</td><td class="v">4 676,29 &euro;</td></tr><tr><td><a href="https://www.tiktok.com/@mariformm" target="_blank" rel="noopener">@mariformm</a></td><td>13</td><td class="v">2 169,14 &euro;</td></tr><tr><td><a href="https://www.tiktok.com/@marjojorigole" target="_blank" rel="noopener">@marjojorigole</a></td><td>14</td><td class="v">2 108,81 &euro;</td></tr><tr><td><a href="https://www.tiktok.com/@miccaa45" target="_blank" rel="noopener">@miccaa45</a></td><td>29</td><td class="v">1 865,48 &euro;</td></tr><tr><td><a href="https://www.tiktok.com/@gregraw" target="_blank" rel="noopener">@gregraw</a></td><td>54</td><td class="v">1 797,04 &euro;</td></tr><tr><td><a href="https://www.tiktok.com/@dealtok974" target="_blank" rel="noopener">@dealtok974</a></td><td>65</td><td class="v">1 403,20 &euro;</td></tr></tbody>
+      </table></div>
+    </div>
+    <div>
+      <p class="sub"><strong>What this says</strong></p>
+      <div class="funnel">
+  <div class="note" style="margin:0"><ul>
+    <li><strong>Six creators carry 14 019,96 &euro; of the 42 850,75 &euro; of affiliate GMV</strong> over the window, 33 % of it.</li>
+    <li>@ambrinebonsplans is the largest at 4&#8239;676 &euro;, across 71 videos still active in the window.</li>
+    <li>No single account dominates: the result rests on 363 selling videos from 161 creators.</li>
+    <li>@mariformm and @marjojorigole make more than 2&#8239;100 &euro; each from fewer than 15 active videos.</li>
+  </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="h-top">Top products</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Product</th><th>Revenue Nov.</th><th>Units</th><th>Revenue Oct.</th><th>&Delta;</th></tr></thead>
+    <tbody>
+      <tr><td>Advent Calendar KPop Demon Hunters 2026</td><td class="v">14 011,94 &euro;</td><td>401</td><td>20 834,39 &euro;</td><td class="down">&#9660; 33 %</td></tr>
+      <tr><td>Advent Calendar KPop Demon Hunters Scene 2026</td><td class="v">10 203,06 &euro;</td><td>231</td><td>6 707,60 &euro;</td><td class="up">&#9650; 52 %</td></tr>
+      <tr><td>Advent Calendar France Jersey 2026</td><td class="v">8 232,86 &euro;</td><td>196</td><td>7 434,70 &euro;</td><td class="up">&#9650; 11 %</td></tr>
+      <tr><td>Advent Calendar One Piece Chopper 2026</td><td class="v">7 584,52 &euro;</td><td>179</td><td>3 298,72 &euro;</td><td class="up">&#9650; 130 %</td></tr>
+      <tr><td>Advent Calendar Brawl Stars Mega Box 2026</td><td class="v">4 920,03 &euro;</td><td>128</td><td>3 227,58 &euro;</td><td class="up">&#9650; 52 %</td></tr>
+      <tr><td>Advent Calendar Harry Potter Hogwarts</td><td class="v">2 059,88 &euro;</td><td>140</td><td>1 808,88 &euro;</td><td class="up">&#9650; 14 %</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><ul>
+    <li>The six calendars make 47 012,29 &euro; of the 48 306,19 &euro; of shop GMV, or 97 %.</li>
+    <li><strong>The classic KPop calendar gives up a third of its revenue while the Scene version gains half.</strong></li>
+    <li>Inside the same licence, buyers keep moving to the more expensive format.</li>
+    <li>One Piece more than doubles, Brawl Stars gains half, and five of the six calendars grow.</li>
+  </ul></div>
+
+  <h2>Top product comparison</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Indicator</th><th>KPop Demon Hunters</th><th>KPop Scene</th><th>France Jersey</th><th>One Piece</th><th>Brawl Stars</th><th>Harry Potter</th></tr></thead>
+    <tbody>
+      <tr><td>GMV for the window</td><td class="v">14 011,94 &euro;</td><td class="v">10 203,06 &euro;</td><td class="v">8 232,86 &euro;</td><td class="v">7 584,52 &euro;</td><td class="v">4 920,03 &euro;</td><td class="v">2 059,88 &euro;</td></tr>
+      <tr><td>&Delta; against 1&rarr;30 October</td><td class="down">&#9660; 33 %</td><td class="up">&#9650; 52 %</td><td class="up">&#9650; 11 %</td><td class="up">&#9650; 130 %</td><td class="up">&#9650; 52 %</td><td class="up">&#9650; 14 %</td></tr>
+      <tr><td>Share of shop GMV</td><td>29,0 %</td><td>21,1 %</td><td>17,0 %</td><td>15,7 %</td><td>10,2 %</td><td>4,3 %</td></tr>
+      <tr><td>Units sold</td><td>401</td><td>231</td><td>196</td><td>179</td><td>128</td><td>140</td></tr>
+      <tr><td>Videos published</td><td>308</td><td>146</td><td>228</td><td>144</td><td>60</td><td class="cellbad">682</td></tr>
+      <tr><td>Videos per day</td><td>10,3</td><td>4,9</td><td>7,6</td><td>4,8</td><td>2,0</td><td class="cellbad">22,7</td></tr>
+      <tr><td>Distinct creators</td><td>92</td><td>46</td><td>68</td><td>56</td><td>33</td><td class="cellbad">216</td></tr>
+      <tr><td>Of which sold</td><td>30</td><td>16</td><td>13</td><td>14</td><td>9</td><td>11</td></tr>
+      <tr><td>Video views</td><td>748 766</td><td>577 141</td><td>392 546</td><td>280 917</td><td>80 460</td><td>359 624</td></tr>
+      <tr><td>Views per video</td><td class="v">2 431</td><td class="v cellgood">3 953</td><td class="v">1 722</td><td class="v">1 951</td><td class="v">1 341</td><td class="v cellbad">527</td></tr>
+      <tr><td>Video click-through rate</td><td class="cellgood">1,68 %</td><td>1,60 %</td><td>1,41 %</td><td>1,66 %</td><td>1,50 %</td><td class="cellbad">0,98 %</td></tr>
+      <tr><td>Clicks &rarr; orders</td><td>0,67 %</td><td>0,71 %</td><td>0,64 %</td><td>0,70 %</td><td class="cellgood">1,36 %</td><td class="cellbad">0,41 %</td></tr>
+      <tr><td>Video GMV per published video</td><td class="v">10,49 &euro;</td><td class="v cellgood">20,15 &euro;</td><td class="v">7,78 &euro;</td><td class="v">10,09 &euro;</td><td class="v">12,70 &euro;</td><td class="v cellbad">0,53 &euro;</td></tr>
+      <tr><td>Advertising ROAS</td><td>10,37</td><td>8,78</td><td class="cellgood">22,24</td><td class="cellgood">16,23</td><td class="cellgood">21,92</td><td>7,83</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><ul>
+    <li><strong>Harry Potter takes 682 of the 1&#8239;581 videos published and 216 of the 395 creators, and returns 0,53 &euro; per video.</strong></li>
+    <li><strong>The KPop Scene has 146 videos from 46 creators and returns 20,15 &euro; per video</strong>, thirty-eight times more.</li>
+    <li>The gap is reach: each Scene video is seen 3&#8239;953 times against 527.</li>
+    <li><strong>Moving the content effort onto the KPop Scene, the France Jersey and the One Piece is the most direct lever on the days that remain.</strong></li>
+  </ul></div>
+
+  </div>
+
+  <div id="m-generic" hidden>
+    <section class="hero" aria-live="polite">
+      <h1 id="g-title"></h1>
+      <div class="big" id="g-gmv"></div>
+      <p class="note" id="g-gmvnote"></p>
+    </section>
+    <h2>Shop Performance</h2>
+    <p class="sub" id="g-sub"></p>
+    <div class="tbl"><table id="g-shop"></table></div>
+    <h2>Content performance</h2>
+    <p class="sub" id="g-vsub">Affiliate videos put online during the month, with their results over that month.</p>
+    <div class="tbl"><table id="g-kpi" style="min-width:0"></table></div>
+    <h2>By product</h2>
+    <div class="tbl"><table id="g-prod"></table></div>
+  </div>
+
+  <div id="m-cumul" hidden>
+    <section class="hero">
+      <h1>GMV since the shop reopened in September 2026</h1>
+      <div class="big" id="c-gmv"></div>
+      <div class="chips" id="c-chips"></div>
+    </section>
+    <h2>Month by month</h2>
+    <div class="tbl"><table id="c-table"></table></div>
+    <p class="note">The 120 000 &euro; target covers the 1 October &ndash; 6 January season only, so it counts October and November and not September: <strong>85 628,94 &euro; of the 120 000 &euro;</strong>. The total above adds September's 65,80 &euro; on top.</p>
+    <h2>Affiliate videos</h2>
+    <div class="tbl"><table id="c-videos"></table></div>
+  </div>
+
+  <div id="list-wrap">
+  <h2 id="list-title">Most-viewed videos</h2>
+  <div class="tbl" style="max-height:520px;overflow-y:auto"><table id="g-list"></table></div>
+  <p class="note" id="list-note"></p>
+</div>
+
+  <footer></footer>
+</div>
+
+<script>
+(function(){
+  var VIDEOS = {"novembre": [["21/10", "julie.graindefolie", "One Piece Chopper", 1290.26, 28, 1158174, 11715, "7699154249472560417", ""], ["16/10", "gregraw", "France Jersey", 1025.27, 23, 809361, 15808, "7697047731793186081", ""], ["19/10", "miccaa45", "KPop Scene", 596.94, 12, 304638, 1115, "7698238469692214561", ""], ["01/10", "mariformm", "KPop Demon Hunters", 2169.14, 56, 267074, 5198, "7691745273458003232", ""], ["13/10", "vroummm81", "Brawl Stars", 1102.66, 26, 264479, 2809, "7696060211882249505", ""], ["14/10", "marjojorigole", "KPop Demon Hunters", 1610.73, 40, 247439, 2634, "7695409608944291094", ""], ["20/10", "davontwo2", "Harry Potter", 227.09, 9, 239312, 931, "7698841701980327200", ""], ["31/10", "ambrinebonsplans", "KPop Demon Hunters", 1074.6, 27, 222418, 4239, "7702863863020129569", ""], ["03/11", "miccaa45", "KPop Scene", 334.11, 6, 204507, 1523, "7704001540717153569", ""], ["15/10", "dealtok974", "France Jersey", 950.77, 21, 159481, 3059, "7696864312920526113", ""], ["16/10", "foxyzz_", "One Piece Chopper", 47.4, 1, 156846, 14255, "7696958456347118880", ""], ["23/10", "lolocn33_", "France Jersey", 87.56, 2, 122528, 3322, "7699930286536117537", ""], ["13/10", "dembouzdeals", "One Piece Chopper", 459.1, 10, 114241, 1711, "7696017358850247968", ""], ["04/10", "bonplandenils", "KPop Demon Hunters", 545.3, 13, 105830, 824, "7692807787507698976", ""], ["22/10", "ptitloupiot", "KPop Scene", 1088.25, 23, 101972, 2543, "7699354853520280865", ""], ["12/11", "c_c.e.l.i.n.e", "KPop Demon Hunters", 176.6, 5, 97495, 1443, "7707267794043440417", ""], ["08/11", "coveckdecouvre", "France Jersey", 333.51, 7, 95798, 1781, "7705801719585770784", ""], ["11/10", "florinavib", "France Jersey", 43.99, 1, 70884, 6340, "7694968099564522785", ""], ["08/10", "ambrinebonsplans", "KPop Scene", 1651.8, 37, 55871, 1196, "7694323990533328160", ""], ["30/10", "cestencoreanais", "KPop Demon Hunters", 174.97, 5, 53762, 1748, "7702549781553483041", ""], ["29/10", "lesbonsplansdenath", "One Piece Chopper", 261.29, 6, 51515, 854, "7702016423585008929", ""], ["09/10", "vincent_shop_", "Harry Potter", 43.88, 2, 48762, 313, "7694403933451619617", ""], ["25/10", "miccaa45", "KPop Scene", 268.57, 6, 48480, 457, "7700564178209164577", ""], ["03/10", "bichettetesteuse", "Brawl Stars", 926.41, 21, 47626, 1052, "7692496132508749089", ""], ["21/10", "monhandifit", "One Piece Chopper", 364.87, 8, 46055, 1028, "7699120511359438112", ""], ["02/11", "coveckdecouvre", "France Jersey", 316.51, 5, 45898, 650, "7703359567677181216", ""], ["28/10", "picassiete.testeur", "One Piece Chopper", 229.81, 4, 44528, 487, "7701546615391227169", ""], ["11/11", "miccaa45", "KPop Scene", 351.08, 8, 39846, 875, "7706876950803008801", ""], ["06/11", "ambrinebonsplans", "KPop Demon Hunters", 114.8, 2, 34501, 563, "7704831373835521313", ""], ["07/11", "_meldeco", "KPop Demon Hunters", 287.72, 8, 34497, 370, "7705559321098063136", ""], ["06/11", "picassiete.testeur", "One Piece Chopper", 85.56, 2, 33446, 511, "7705168162022640929", ""], ["03/11", "ambrinebonsplans", "KPop Scene", 235.38, 5, 31752, 298, "7704073013121010976", ""], ["09/10", "bylaucnvt", "One Piece Chopper", 345.6, 7, 30481, 512, "7694639749952310561", ""], ["16/10", "lesbonsplans026", "One Piece Chopper", 41.11, 1, 29699, 363, "7697320213976468769", ""], ["07/11", "_meldeco", "One Piece Chopper", 75.4, 1, 27860, 344, "7705561135839317281", ""], ["10/10", "estellemakeuup", "France Jersey", 0.0, 0, 27552, 970, "7694975050717449504", ""], ["23/10", "djouliette", "Brawl Stars", 340.63, 7, 26042, 530, "7699877792980274465", ""], ["06/11", "lexi.life.fr", "KPop Scene", 307.01, 7, 25762, 764, "7704814075146013984", ""], ["08/10", "lesbonsplansdedali", "KPop Demon Hunters", 399.19, 10, 25679, 776, "7694288266408873248", ""], ["08/11", "_meldeco", "KPop Demon Hunters", 111.24, 3, 25260, 285, "7705832597343014177", ""], ["08/10", "masskime", "Harry Potter", 23.16, 1, 25243, 326, "7694207904211160353", ""], ["10/11", "ambrinebonsplans", "KPop Scene", 297.5, 7, 23914, 794, "7706669706110913824", ""], ["16/11", "aaronandmams", "KPop Demon Hunters", 0.0, 0, 23093, 348, "7708779674188434721", ""], ["15/10", "melissou.brd", "Harry Potter", 121.35, 5, 22567, 376, "7696929720163716384", ""], ["08/10", "ambrinebonsplans", "One Piece Chopper", 458.2, 10, 22546, 619, "7694262599512329504", ""], ["04/10", "cestencoreanais", "KPop Demon Hunters", 144.18, 4, 22050, 316, "7692787074776190240", ""], ["12/10", "sachajibril", "One Piece Chopper", 183.77, 4, 21757, 293, "7695752130795146529", ""], ["12/10", "mathis.le.vendeur", "France Jersey", 88.01, 2, 21369, 369, "7695767013179837728", ""], ["13/10", "noe.testeur", "Brawl Stars", 84.8, 2, 21100, 453, "7696260843486465313", ""], ["20/10", "dealshoptiktok", "France Jersey", 0.0, 0, 20139, 501, "7698875883288939808", ""], ["20/10", "dealshoptiktok", "KPop Demon Hunters", 30.71, 1, 19644, 308, "7698882298241912096", ""], ["28/10", "ambrinebonsplans", "KPop Demon Hunters", 119.87, 3, 19205, 242, "7701851734326414624", ""], ["13/10", "marleneandli", "Brawl Stars", 0.0, 0, 19156, 1286, "7696202144302599456", ""], ["09/10", "gregraw", "KPop Demon Hunters", 234.08, 6, 19017, 1335, "7694662120541064480", ""], ["21/10", "vinss_man", "France Jersey", 0.0, 0, 18750, 542, "7698889045434191136", ""], ["09/10", "bylaucnvt", "France Jersey", 402.54, 9, 18445, 415, "7694642388253297953", ""], ["03/11", "ce.multi", "KPop Demon Hunters", 75.37, 2, 18415, 274, "7703663810430733590", ""], ["16/10", "dealtok974", "Other", 46.9, 1, 18237, 310, "7697317551830748449", ""], ["20/10", "marcena.lab", "One Piece Chopper", 49.65, 1, 17914, 309, "7698738326622276896", ""], ["31/10", "lexi.life.fr", "KPop Scene", 243.71, 5, 17112, 294, "7702756822612069665", ""], ["10/10", "baptt.mch", "Harry Potter", 168.63, 6, 16694, 158, "7695165493375667489", ""], ["03/11", "davontwo2", "Harry Potter", 25.91, 1, 16675, 122, "7704011492298902816", ""], ["05/11", "lorenzotenisci", "KPop Demon Hunters", 0.0, 0, 15971, 494, "7704771105541688608", ""], ["16/10", "bearfamily_shop", "One Piece Chopper", 45.38, 1, 15827, 128, "7697384219210779937", ""], ["29/10", "bearfamily_shop", "KPop Demon Hunters", 85.8, 2, 15130, 339, "7702198088361954592", ""], ["14/10", "lou.santebienetre", "Brawl Stars", 0.0, 0, 15066, 581, "7696521095691734304", ""], ["18/11", "sandra_baratier", "KPop Demon Hunters", 0.0, 0, 14627, 246, "7709570463193746720", ""], ["14/10", "trouvailletiktokfr", "Brawl Stars", 0.0, 0, 14432, 504, "7696431520982027553", ""], ["03/10", "monsuperpapa", "Brawl Stars", 0.0, 0, 14353, 452, "7692465607635242272", ""], ["11/10", "lexa.tiktokshop", "One Piece Chopper", 0.0, 0, 14144, 665, "7695472028605779233", ""], ["24/10", "bonsplanschloe", "France Jersey", 0.0, 0, 13878, 245, "7700170113982434592", ""], ["19/11", "jen1501shop", "France Jersey", 77.38, 2, 13322, 220, "7709848212361792800", ""], ["31/10", "dealshoptiktok", "France Jersey", 51.9, 1, 12817, 160, "7702638814602284321", ""], ["02/10", "mombearshop", "KPop Demon Hunters", 358.39, 9, 12219, 365, "7691623724860067105", ""], ["/--", "crazyshopfr", "KPop Demon Hunters", 239.65, 5, 12064, 268, "7695074696521354528", ""], ["17/10", "lesbonsplansdenath", "One Piece Chopper", 42.91, 1, 11945, 70, "7697665314149944608", ""], ["19/10", "aaronandmams", "KPop Scene", 93.01, 2, 11857, 279, "7698328175650082080", ""], ["10/11", "miccaa45", "KPop Demon Hunters", 37.9, 1, 11854, 86, "7706319346573774113", ""], ["06/10", "bonplandenils", "KPop Demon Hunters", 42.9, 1, 11830, 235, "7693571180443438368", ""], ["03/10", "niataki77", "France Jersey", 577.46, 11, 11794, 249, "7692402515211488544", ""], ["07/11", "dodobonplan", "One Piece Chopper", 0.0, 0, 11514, 494, "7705200196170288406", ""], ["14/10", "gregraw", "France Jersey", 0.0, 0, 11512, 224, "7696553937888955681", ""], ["03/10", "gregraw", "KPop Demon Hunters", 81.49, 2, 11469, 223, "7692374437408099617", ""], ["14/10", "dealshoptiktok", "Brawl Stars", 0.0, 0, 11248, 333, "7696320486694735137", ""], ["11/11", "marjojorigole", "KPop Demon Hunters", 109.64, 3, 10942, 295, "7706772799246945568", ""], ["13/11", "morgane.gant.toilettes", "KPop Scene", 0.0, 0, 10938, 407, "7707645780697402656", ""], ["10/11", "mangafactory", "KPop Demon Hunters", 34.27, 1, 10930, 201, "7706606399719001377", ""], ["03/11", "bichettetesteuse", "One Piece Chopper", 103.8, 2, 10839, 96, "7703994501450190113", ""], ["20/10", "rubyfamille0", "One Piece Chopper", 0.0, 0, 10616, 309, "7698690105799626017", ""], ["17/11", "noe.testeur", "France Jersey", 154.75, 3, 10556, 201, "7708913005437652257", ""], ["28/10", "vincent_shop_", "One Piece Chopper", 130.5, 3, 10168, 89, "7701704048721874209", ""], ["10/11", "alayanootd", "KPop Scene", 130.54, 3, 10090, 240, "7706590364274036000", ""], ["19/10", "lexi.life.fr", "KPop Scene", 273.37, 6, 9911, 200, "7698109308797504801", ""], ["16/11", "miccaa45", "KPop Scene", 38.97, 1, 9776, 148, "7708655544030072096", ""], ["15/10", "wak.family", "France Jersey", 0.0, 0, 9720, 475, "7696872144550022433", ""], ["14/10", "sofia_ayafamily", "France Jersey", 0.0, 0, 9708, 208, "7696468733576973601", ""], ["03/11", "benbonplan", "One Piece Chopper", 46.9, 1, 9674, 131, "7703693172148374817", ""], ["12/11", "miccaa45", "KPop Scene", 38.97, 1, 9451, 186, "7707304825284775201", ""], ["20/11", "dealtok974", "France Jersey", 0.0, 0, 9447, 106, "7710379364977872160", ""], ["29/10", "shopbydaniiela", "KPop Scene", 0.0, 0, 9344, 172, "7702214051102870816", ""]]};
+  var NV = {"novembre": 3987, "octobre": 1262};
+  var MONTHLY = {"septembre": [65.8, 57568, 1758, 3.05, 2, 2, 56.1, 43.9, 0, 0, 0, 0, 0, 0], "octobre": [45907.07, 20936693, 433432, 2.07, 1053, 1150, 95.02, 4.72, 0.25, 4725.92, 617, 7.66, 29638.17, 6.27], "novembre": [48306.19, 11168577, 193754, 1.73, 1113, 1236, 89.98, 9.84, 0.16, 3090.17, 819, 3.77, 37934.81, 12.28]};
+  var MLAB = {"septembre":"September","octobre":"October","novembre":"November"};
+  function ML(m){ return MLAB[m]||m; }
+  var eur=function(v){return v.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' \u20ac';};
+  var int=function(v){return Math.round(v).toLocaleString('fr-FR');};
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+  function renderList(m){
+    var rows=VIDEOS[m]||[], t=document.getElementById('g-list');
+    var total=NV[m]||rows.length;
+    document.getElementById('list-title').textContent = !rows.length
+      ? ('Videos viewed in '+ML(m))
+      : ('The '+rows.length+' most-viewed videos, '+(m==='novembre'?'1 to 30 November':'1 to 15 '+ML(m)));
+    document.getElementById('list-note').textContent = !rows.length ? ''
+      : ('Every video watched during the window, whatever its publication date, ranked by views. '+int(total)+' videos were viewed in that window in all.');
+    if(!rows.length){ t.innerHTML='<tbody><tr><td>No affiliate video was published in '+ML(m)+'.</td></tr></tbody>'; return; }
+    var h='<thead><tr><th>Published</th><th>Creator</th><th>Product</th><th>GMV</th><th>Orders</th><th>Views</th><th>Clicks</th></tr></thead><tbody>';
+    rows.forEach(function(r){
+      h+='<tr><td>'+r[0]+'</td><td><a href="https://www.tiktok.com/@'+encodeURIComponent(r[1])+'/video/'+r[7]+'" target="_blank" rel="noopener">@'+esc(r[1])+'</a></td><td>'+esc(r[2])+'</td><td>'+(r[3]?eur(r[3]):'\u2014')+'</td><td>'+(r[4]||'\u2014')+'</td><td>'+int(r[5])+'</td><td>'+int(r[6])+'</td></tr>';
+    });
+    t.innerHTML=h+'</tbody>';
+  }
+
+  function renderGeneric(m){
+    var rows=VIDEOS[m]||[];
+    var M=MONTHLY[m], keys=Object.keys(MONTHLY), pk=keys[keys.indexOf(m)-1], P=pk?MONTHLY[pk]:null;
+    document.getElementById('g-title').textContent='GMV for '+ML(m)+' 2026';
+    var pc=function(a,b){ if(!b) return '\u2014'; var d=Math.round((a/b-1)*100); return (d>0?'\u25b2 ':d<0?'\u25bc ':'')+Math.abs(d)+' %'; };
+    var pt=function(a,b){ if(b==null) return '\u2014'; var d=a-b; return (d>0?'\u25b2 ':d<0?'\u25bc ':'')+Math.abs(d).toLocaleString('fr-FR',{maximumFractionDigits:2})+' pt'; };
+    document.getElementById('g-gmv').textContent=eur(M[0]);
+    document.getElementById('g-sub').textContent= P ? ('Compared with '+ML(pk)+'.') : 'First month tracked: no previous month to compare with.';
+    document.getElementById('g-gmvnote').textContent = m==='novembre' ? 'Closed month: 1 to 30 November.' : (m==='septembre' ? 'The shop reopened in September 2026 after eight dormant months.' : 'Full month.');
+    var R=[['GMV',eur(M[0]),P&&pc(M[0],P[0])],
+           ['Orders',int(M[4]),P&&pc(M[4],P[4])],
+           ['Average basket',M[4]?eur(M[0]/M[4]):'\u2014',P&&P[4]&&M[4]?pc(M[0]/M[4],P[0]/P[4]):'\u2014'],
+           ['Product impressions',int(M[1]),P&&pc(M[1],P[1])],
+           ['Product clicks',int(M[2]),P&&pc(M[2],P[2])],
+           ['Click-through rate',M[3].toLocaleString('fr-FR')+' %',P?pt(M[3],P[3]):'\u2014'],
+           ['Share of GMV \u2014 affiliates',M[6].toLocaleString('fr-FR')+' %',P?pt(M[6],P[6])+'s':'\u2014'],
+           ['Share of GMV \u2014 product page',M[7].toLocaleString('fr-FR')+' %',P?pt(M[7],P[7])+'s':'\u2014'],
+           ['Ad spend',M[9]?eur(M[9]):'0 \u20ac',P&&P[9]?pc(M[9],P[9]):'\u2014'],
+           ['ROAS',M[13]?M[13].toLocaleString('fr-FR'):'\u2014',P&&P[13]&&M[13]?pc(M[13],P[13]):'\u2014'],
+           ['Orders from ads',int(M[10]),P&&P[10]?pc(M[10],P[10]):'\u2014'],
+           ['Cost per order',M[11]?eur(M[11]):'\u2014',P&&P[11]&&M[11]?pc(M[11],P[11]):'\u2014']];
+    document.getElementById('g-shop').innerHTML='<thead><tr><th>Indicator</th><th>'+ML(m)+'</th><th>'+(pk?'\u0394 '+ML(pk):'\u0394')+'</th></tr></thead><tbody>'+
+      R.map(function(r){return '<tr><td>'+r[0]+'</td><td class="v">'+r[1]+'</td><td>'+(r[2]||'\u2014')+'</td></tr>';}).join('')+'</tbody>';
+    document.getElementById('g-vsub').textContent = rows.length
+      ? ('The '+rows.length+' most-viewed videos of '+(m==='novembre'?'1 to 30 November':'1 to 15 '+ML(m))+', out of '+int(NV[m])+' viewed.')
+      : 'No affiliate video was published in this month.';
+    var S=function(k){return rows.reduce(function(a,r){return a+r[k];},0);};
+    var withSale=rows.filter(function(r){return r[4]>0;}).length, clk=S(6), ord=S(4);
+    if(!rows.length){ document.getElementById('g-kpi').innerHTML='<tbody><tr><td>No affiliate video in this month.</td></tr></tbody>'; }
+    else {
+      document.getElementById('g-kpi').innerHTML='<tbody>'+
+        '<tr><td>Videos viewed</td><td class="v">'+int(rows.length)+'</td></tr>'+
+        '<tr><td>Videos with at least one sale</td><td class="v">'+withSale+' ('+(withSale/rows.length*100).toLocaleString('fr-FR',{maximumFractionDigits:1})+' %)</td></tr>'+
+        '<tr><td>Video GMV</td><td class="v">'+eur(S(3))+'</td></tr>'+
+        '<tr><td>Orders</td><td class="v">'+int(ord)+'</td></tr>'+
+        '<tr><td>Views</td><td class="v">'+int(S(5))+'</td></tr>'+
+        '<tr><td>Product clicks</td><td class="v">'+int(clk)+'</td></tr>'+
+        '<tr><td>Conversion after click</td><td class="v">'+(clk?(ord/clk*100).toLocaleString('fr-FR',{maximumFractionDigits:2})+' %':'\u2014')+'</td></tr></tbody>';
+    }
+    var by={}; rows.forEach(function(r){ var b=by[r[2]]=by[r[2]]||{n:0,g:0,o:0,v:0}; b.n++; b.g+=r[3]; b.o+=r[4]; b.v+=r[5]; });
+    var ks=Object.keys(by).sort(function(a,b){return by[b].g-by[a].g||by[b].n-by[a].n;});
+    var h='<thead><tr><th>Product</th><th>Videos</th><th>GMV</th><th>Orders</th><th>Views</th></tr></thead><tbody>';
+    ks.forEach(function(k){ var b=by[k]; h+='<tr><td>'+esc(k)+'</td><td>'+b.n+'</td><td>'+eur(b.g)+'</td><td>'+b.o+'</td><td>'+int(b.v)+'</td></tr>'; });
+    document.getElementById('g-prod').innerHTML= ks.length? h+'</tbody>' : '<tbody><tr><td>No product data for this month.</td></tr></tbody>';
+  }
+
+  function renderCumul(){
+    var ks=Object.keys(MONTHLY), T={g:0,o:0,sp:0,rev:0,ao:0};
+    var h='<thead><tr><th>Month</th><th>GMV</th><th>Orders</th><th>Average basket</th><th>Ad spend</th><th>ROAS</th><th>Ad orders</th></tr></thead><tbody>';
+    ks.forEach(function(k){ var M=MONTHLY[k]; T.g+=M[0]; T.o+=M[4]; T.sp+=M[9]; T.rev+=M[12]; T.ao+=M[10];
+      h+='<tr><td>'+ML(k)+(k==='novembre'?' (to 23)':'')+'</td><td>'+eur(M[0])+'</td><td>'+int(M[4])+'</td><td>'+(M[4]?eur(M[0]/M[4]):'\u2014')+'</td><td>'+(M[9]?eur(M[9]):'0 \u20ac')+'</td><td>'+(M[13]?M[13].toLocaleString('fr-FR'):'\u2014')+'</td><td>'+int(M[10])+'</td></tr>'; });
+    h+='<tr><td><strong>Total</strong></td><td class="v">'+eur(T.g)+'</td><td class="v">'+int(T.o)+'</td><td class="v">'+eur(T.g/T.o)+'</td><td class="v">'+eur(T.sp)+'</td><td class="v">'+(T.rev/T.sp).toLocaleString('fr-FR',{maximumFractionDigits:2})+'</td><td class="v">'+int(T.ao)+'</td></tr></tbody>';
+    document.getElementById('c-table').innerHTML=h;
+    document.getElementById('c-gmv').textContent=eur(T.g);
+    var best=ks.slice().sort(function(a,b){return MONTHLY[b][0]-MONTHLY[a][0];})[0];
+    document.getElementById('c-chips').innerHTML='<span class="chip">'+int(T.o)+' orders</span><span class="chip">Average basket '+eur(T.g/T.o)+'</span><span class="chip">'+eur(T.sp)+' of ad spend \u00b7 ROAS '+(T.rev/T.sp).toLocaleString('fr-FR',{maximumFractionDigits:2})+'</span><span class="chip">Best month: '+ML(best)+' ('+eur(MONTHLY[best][0])+')</span>';
+    var vm=['octobre','novembre'];
+    var hv='<thead><tr><th>Window</th><th>Videos published</th><th>In the list</th><th>With a sale</th><th>Video GMV</th><th>Orders</th><th>Views</th></tr></thead><tbody>';
+    vm.forEach(function(k){ var r=VIDEOS[k]||[]; var sv=r.filter(function(x){return x[4]>0;}).length,
+      g=r.reduce(function(a,x){return a+x[3];},0), o=r.reduce(function(a,x){return a+x[4];},0), v=r.reduce(function(a,x){return a+x[5];},0);
+      hv+='<tr><td>'+(k==='novembre'?'1 to 30 November':'1 to 15 '+ML(k))+'</td><td>'+int(NV[k])+'</td><td>'+int(r.length)+'</td><td>'+sv+'</td><td>'+eur(g)+'</td><td>'+int(o)+'</td><td>'+int(v)+'</td></tr>'; });
+    hv+='</tbody>';
+    document.getElementById('c-videos').innerHTML=hv;
+  }
+
+  function show(m){
+    document.querySelectorAll('.months button').forEach(function(b){ b.classList.toggle('on', b.dataset.m===m); b.setAttribute('aria-pressed', b.dataset.m===m); });
+    var cur=m==='novembre', cum=m==='cumul';
+    document.getElementById('m-detail').hidden=!cur;
+    document.getElementById('m-generic').hidden=cur||cum;
+    document.getElementById('m-cumul').hidden=!cum;
+    document.getElementById('list-wrap').hidden=cum;
+    var lw=document.getElementById('list-wrap'), det=document.getElementById('m-detail'), top=document.getElementById('h-top');
+    if(cur){ if(lw.parentNode!==det) det.insertBefore(lw, top); }
+    else { var ft=document.querySelector('footer'); if(lw.nextElementSibling!==ft) ft.parentNode.insertBefore(lw, ft); }
+    if(cum) renderCumul(); else { if(!cur) renderGeneric(m); renderList(m); }
+    try{ history.replaceState(null,'','#'+m); }catch(e){}
+  }
+  document.querySelectorAll('.months button').forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.m); }); });
+  var h=(location.hash||'').slice(1), start='novembre';
+  document.querySelectorAll('.months button').forEach(function(b){ if(b.dataset.m===h) start=b.dataset.m; });
+  show(start);
+})();
+</script>
+
+</body></html>
